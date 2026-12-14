@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 #
 #    __                          __
-#   / /____ ___ ____  ___  ___ _/ /       This script is provided to you by https://github.com/ORG_NAME_GITHUB/PROJECT_NAME_GITHUB
-#  / __/ -_) _ `/ _ \/ _ \/ _ `/ /        Copyright YEAR ORG_NAME <ORG_EMAIL>
-#  \__/\__/\_, /\___/_//_/\_,_/_/         It is licensed under LICENSE_FULL_NAME
+#   / /____ ___ ____  ___  ___ _/ /       This script is provided to you by https://github.com/tegonal/gradle-conventions
+#  / __/ -_) _ `/ _ \/ _ \/ _ `/ /        Copyright 2026 Tegonal Genossenschaft, Switzerland <info@tegonal.com>
+#  \__/\__/\_, /\___/_//_/\_,_/_/         It is licensed under Apache License, Version 2.0
 #         /___/                           Please report bugs and contribute back your improvements
 #
 #                                         Version: v0.1.0-SNAPSHOT
@@ -11,7 +11,7 @@
 set -euo pipefail
 shopt -s inherit_errexit || { echo >&2 "please update to bash 5, see errors above" && exit 1; }
 unset CDPATH
-PROJECT_NAME_UPPER_LATEST_VERSION="main"
+GRADLE_CONVENTIONS_LATEST_VERSION="main"
 
 if ! [[ -v scriptsDir ]]; then
 	scriptsDir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>/dev/null)/../../../scripts"
@@ -27,7 +27,6 @@ function pull_hook_before() {
 	local -ra params=(_currentTag _tag source _target)
 	parseFnArgs params "$@"
 
-	replaceTegonalGhCommonsPlaceholders "$source" "PROJECT_NAME" "$PROJECT_NAME_UPPER_LATEST_VERSION" \
-		"ORG_NAME" "ORG_EMAIL" "ORG_NAME_GITHUB" "PROJECT_NAME_GITHUB"
+	replaceTegonalGhCommonsPlaceholders_Tegonal "$source" "gradle-conventions" "$GRADLE_CONVENTIONS_LATEST_VERSION" "gradle-conventions"
 }
 pull_hook_before "$@"

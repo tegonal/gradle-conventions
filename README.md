@@ -50,20 +50,24 @@ Following the commands you need to execute to set up gradle-conventions via [gt]
 gt remote add -r gradle-conventions -u https://github.com/tegonal/gradle-conventions
 ````
 
-Now you can pull the scripts you want in the latest version via:
+Now you can pull the files you want in the latest version via:
 
 ```bash
 gt pull -r gradle-conventions -p ...
 ````
 
-However, we recommend you just pull all files and track the repository as follows:
+We recommend you just pull all files and track the gradle/build-logic directory so that you automatically get new files
+during an update:
+
 ```
 export GRADLE_CONVENTIONS_VERSION="v0.1.0" 
 gt pull -r gradle-conventions -t "GRADLE_CONVENTIONS_VERSION" \
-  --track-dir true -p src/ --directory ./gradle/build-logic --chop-path true
+  --track-dir true --path gradle/build-logic --directory ./gradle/ --chop-path true
+gt pull -r gradle-conventions -t "GRADLE_CONVENTIONS_VERSION" \
+  --path gradle.properties --directory ./
 ```
 
-This will pull all files into gradle/build-logic
+This will pull all files into gradle/build-logic as well as gradle.properties into the root folder.
 
 In your `settings.gradle.kts` you can now add the following:
 
@@ -71,7 +75,16 @@ In your `settings.gradle.kts` you can now add the following:
 pluginManagement {
 	includeBuild("gradle/build-logic")
 }
+
+plugins {
+	id("build-logic.settings-conventions")
+}
 ```
+
+Last but not least you should:
+
+1. search for <ARTEFACT_GROUP> and replace it with your group (e.g. com.tegonal.variist)
+2. search for <PROJECT_NAME> and replace with your project name
 
 <details>
 <summary>Why sources and not a pre-compiled plugin?</summary>
@@ -80,10 +93,13 @@ Because we believe build logic should be transparent, accessible, and easy to ad
 
 Unlike pre-compiled plugins, using source scripts means you are never locked into someone else's implementation or
 release cycle. You can inspect the code, adjust it to your needs, move away from it if necessary,
-or apply a fix yourself whenever necessary (and please push it back).
+or apply a fix yourself whenever necessary (and please push it back). Say you are stuck on an old Gradle version and
+an update of this script leverages a new Gradle API. You immediately see the change in the update and thus it is easy
+to revert to an older API as it was before.
 
-We want you to stay in control of your build. There is little more frustrating than being blocked by a bug or a missing
-feature in your build tooling and having to wait for someone else to release a fix.
+We want you to stay in control of your build. There is little more frustrating than being blocked by a bug/change or
+a missing feature in your build tooling and having to wait for someone else to release a fix --
+even if it is done within days.
 
 </details>
 

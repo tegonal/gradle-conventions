@@ -17,6 +17,7 @@ if ! [[ -v scriptsDir ]]; then
 	readonly scriptsDir
 	source "$scriptsDir/dirs.source.sh"
 fi
+sourceOnce "$scriptsDir/check-gt-placeholders.sh"
 sourceOnce "$scriptsDir/check-help-callable.sh"
 sourceOnce "$scriptsDir/cleanup-on-push-to-main.sh"
 sourceOnce "$scriptsDir/run-shellcheck.sh"
@@ -26,7 +27,8 @@ function beforePr() {
 	# this way we still have fail fast behaviour and don't mask/hide a non-zero exit code
 	cleanupOnPushToMain && echo " " &&
 		customRunShellcheck && echo " " &&
-		customCheckHelpCallable
+		customCheckHelpCallable && echo " " &&
+		customCheckGtPlaceholders
 }
 
 ${__SOURCED__:+return}

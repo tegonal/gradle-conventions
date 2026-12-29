@@ -16,7 +16,7 @@ plugins {
 }
 tasks.configureEach<KotlinCompilationTask<*>> {
 	compilerOptions {
-		val kotlinVersion = KotlinVersion.fromVersion(buildParameters.kotlin.version)
+		val kotlinVersion = KotlinVersion.fromVersion(buildParameters.kotlin.apiLanguageVersion)
 		languageVersion.set(kotlinVersion)
 		apiVersion.set(kotlinVersion)
 

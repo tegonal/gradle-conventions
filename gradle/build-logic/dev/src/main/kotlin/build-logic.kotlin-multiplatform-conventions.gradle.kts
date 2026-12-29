@@ -34,8 +34,8 @@ kotlin {
 		// necessary due to https://youtrack.jetbrains.com/issue/KT-65352/KMP-Gradle-impossible-to-set-language-apiVersion-for-common-to-1.4
 		all {
 			languageSettings {
-				languageVersion = buildParameters.kotlin.version
-				apiVersion = buildParameters.kotlin.version
+				languageVersion = buildParameters.kotlin.apiLanguageVersion
+				apiVersion = buildParameters.kotlin.apiLanguageVersion
 			}
 		}
 	}

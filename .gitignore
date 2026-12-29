@@ -3,16 +3,13 @@
 !/.idea/icon.png
 *.iml
 
-.bloop
-.bsp
-.history
-.metals
 .gradle
+.kotlin
 .vscode
-metals.sbt
 
 target
 build
+out
 
 # gt specific
 .gt/**/repo

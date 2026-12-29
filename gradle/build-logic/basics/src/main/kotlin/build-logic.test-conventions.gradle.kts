@@ -33,7 +33,7 @@ project.tasks.configureEach<AbstractTestTask> {
 		override fun afterSuite(suite: TestDescriptor, result: TestResult) {
 			val memoizedTestStatus = memoizedTestStatusProvider.get().asFile
 
-			//vlsi-gradle-extension shows summary only on failure, we want to see succeeded and skipped also in other cases
+			// vlsi-gradle-extension shows summary only on failure, we want to see succeeded and skipped also in other cases
 			if (suite.parent == null && result.failedTestCount == 0L) {
 				val status =
 					"Result: ${result.resultType} (${result.successfulTestCount} succeeded, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped)"

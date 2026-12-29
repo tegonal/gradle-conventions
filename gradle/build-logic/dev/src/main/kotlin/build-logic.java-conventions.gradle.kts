@@ -15,7 +15,7 @@ plugins {
 
 java {
 	toolchain {
-		languageVersion.set(JavaLanguageVersion.of(buildParameters.java.version))
+		languageVersion.set(JavaLanguageVersion.of(buildParameters.java.toolchainVersion))
 	}
 	project.afterEvaluate {
 		@Suppress("UnstableApiUsage")
@@ -29,7 +29,7 @@ java {
 tasks.configureEach<JavaCompile> {
 	options.apply {
 		encoding = "UTF-8"
-		release.set(buildParameters.jdk.version)
+		release.set(buildParameters.java.releaseVersion)
 		//gt-placeholder-java-compiler-args-start
 		compilerArgs.add("-Xlint:deprecation")
 		//gt-placeholder-java-compiler-args-end

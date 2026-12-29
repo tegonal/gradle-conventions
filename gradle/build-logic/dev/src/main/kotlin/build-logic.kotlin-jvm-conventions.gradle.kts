@@ -19,6 +19,6 @@ plugins {
 
 tasks.configureEach<KotlinCompile> {
     compilerOptions {
-        jvmTarget.set(JvmTarget.fromTarget(buildParameters.jdk.version.toString()))
+        jvmTarget.set(JvmTarget.fromTarget(buildParameters.java.releaseVersion.toString()))
     }
 }

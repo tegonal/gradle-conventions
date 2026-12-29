@@ -1,0 +1,17 @@
+# idea specific
+.idea/*
+!/.idea/icon.png
+*.iml
+
+.gradle
+.kotlin
+.vscode
+
+target
+build
+out
+
+# gt specific
+.gt/**/repo
+.gt/**/gpg
+

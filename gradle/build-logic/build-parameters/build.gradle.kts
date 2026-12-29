@@ -18,54 +18,40 @@ plugins {
 buildParameters {
 	pluginId("build-logic.build-params")
 
-	//gt-placeholder-jdk-version-start
-	val jdkVersion = 17
-	//gt-placeholder-jdk-version-end
-
-	group("jdk") {
-		integer("version") {
-			defaultValue.set(jdkVersion)
-			mandatory.set(true)
-			description.set("Default jdk version for source and target compatibility")
-		}
-	}
-
 	group("kotlin") {
-		//gt-placeholder-kotlin-version-start
-		val kotlinVersion = KotlinVersion.KOTLIN_2_2.version
-		//gt-placeholder-kotlin-version-end
-
-		string("version") {
+		string("apiLanguageVersion") {
 			fromEnvironment()
-			defaultValue.set(kotlinVersion)
+			// you can overwrite the default in the project level gradle.properties file
+			defaultValue.set(KotlinVersion.KOTLIN_2_2.version)
 			mandatory.set(true)
 			description.set("kotlin version used for apiVersion and languageVersion")
 		}
 		bool("werror") {
-			//gt-placeholder-kotlin-werror-start
+			// you can overwrite the default in the project level gradle.properties file
 			defaultValue.set(true)
-			//gt-placeholder-kotlin-werror-end
 			description.set("Treat kotlinc warnings as errors")
 		}
 	}
 
 
 	group("java") {
-		//gt-placeholder-java-version-start
-		val java = jdkVersion
-		//gt-placeholder-java-version-end
-
-		integer("version") {
+		// you can overwrite the default in the project level gradle.properties file
+		val jdkVersion = 17
+		integer("releaseVersion") {
+			defaultValue.set(jdkVersion)
+			mandatory.set(true)
+			description.set("Default jdk version for source and target compatibility")
+		}
+		integer("toolchainVersion") {
 			fromEnvironment()
-			defaultValue.set(java)
+			// you can overwrite the default in the project level gradle.properties file
+			defaultValue.set(jdkVersion)
 			description.set("Java version used for java.toolchain")
 		}
 		bool("werror") {
-			//gt-placeholder-java-werror-start
+			// you can overwrite the default in the project level gradle.properties file
 			defaultValue.set(true)
-			//gt-placeholder-java-werror-end
 			description.set("Treat javac, javadoc, warnings as errors")
 		}
 	}
-
 }

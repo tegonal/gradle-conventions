@@ -23,6 +23,3 @@ plugins {
 //gt-placeholder-group-start
 group = "<ARTEFACT_GROUP>"
 //gt-placeholder-group-end
-
-//gt-placeholder-customisation-start
-//gt-placeholder-customisation-end

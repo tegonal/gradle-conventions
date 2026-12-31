@@ -14,10 +14,7 @@ plugins {
 }
 
 dependencies {
+	//gt-placeholder-test-deps-start
 	testImplementation(kotlin("test"))
-
-	testImplementation(platform("org.junit:junit-bom:6.1.3"))
-	testImplementation("org.junit.jupiter:junit-jupiter")
-	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-
+	//gt-placeholder-test-deps-end
 }

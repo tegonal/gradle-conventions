@@ -127,3 +127,5 @@ for further suggestions and guidelines.
 # License
 
 gradle-conventions is licensed under [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+
+A lot of the work was transitioned from robstoll/tutteli-gradle-plugins, also licensed under Apache 2.0.
